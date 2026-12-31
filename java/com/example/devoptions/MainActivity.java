@@ -10,7 +10,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         if (developerOptionsEnabled()) {
-            openWirelessDebugging();
+            openWirelessDebuggingOverDeveloperOptions();
         } else {
             openDeveloperOptions();
         }
@@ -22,8 +22,9 @@ public class MainActivity extends Activity {
                 Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 0;
     }
 
-    private void openWirelessDebugging() {
-        if (tryOpen(new Intent("android.settings.WIRELESS_DEBUGGING_SETTINGS"))) {
+    private void openWirelessDebuggingOverDeveloperOptions() {
+        if (tryOpenOverDeveloperOptions(
+                new Intent("android.settings.WIRELESS_DEBUGGING_SETTINGS"))) {
             return;
         }
         try {
@@ -32,12 +33,27 @@ public class MainActivity extends Activity {
                     "com.vivo.settings.VivoSubSettings");
             vivo.putExtra(":settings:show_fragment",
                     "com.android.settings.development.WirelessDebuggingFragment");
-            if (tryOpen(vivo)) {
+            if (tryOpenOverDeveloperOptions(vivo)) {
                 return;
             }
         } catch (Exception ignored) {
         }
         openDeveloperOptions();
+    }
+
+    private boolean tryOpenOverDeveloperOptions(Intent top) {
+        try {
+            if (getPackageManager().resolveActivity(top, 0) == null) {
+                return false;
+            }
+            startActivities(new Intent[]{
+                    new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS),
+                    top
+            });
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
     }
 
     private void openDeveloperOptions() {

@@ -56,13 +56,16 @@ Keep a backup of the keystore and password. Updates must use the same key.
 
 `MainActivity` checks `Settings.Global.DEVELOPMENT_SETTINGS_ENABLED`, then finishes.
 
-When Developer options is on, it tries to open Wireless debugging in this order:
+When Developer options is on, it opens Developer options first, then tries to
+put Wireless debugging on top of it:
 
 1. `android.settings.WIRELESS_DEBUGGING_SETTINGS`
 2. vivo Settings: `com.vivo.settings.VivoSubSettings` with extra
    `:settings:show_fragment` = `com.android.settings.development.WirelessDebuggingFragment`
 3. `Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS` (Developer options)
 4. `Settings.ACTION_DEVICE_INFO_SETTINGS` (About phone)
+
+Press Back from Wireless debugging to return to Developer options.
 
 When Developer options is off, it skips Wireless debugging and opens
 `Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS` (Developer options).
@@ -73,7 +76,7 @@ If that fails, it opens About phone.
 | | |
 |---|---|
 | Package | `com.example.devoptions` |
-| Version | 1.4 (code 5) |
+| Version | 1.5 (code 6) |
 | Author | [leovoon](https://github.com/leovoon) |
 | Min Android | 5.0 (API 21) |
 | Target Android | 16 (API 36) |
